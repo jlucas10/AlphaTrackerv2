@@ -86,6 +86,7 @@ const TradeRow: React.FC<TradeRowProps> = ({ trade, onDelete, showDate = true })
           onClick={handleDelete}
           disabled={deleting}
           title="Delete trade"
+          aria-label="Delete trade"
           className="text-xs font-bold text-gray-300 hover:text-red-500 transition-colors disabled:opacity-40"
         >
           {deleting ? '…' : '✕'}

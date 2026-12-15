@@ -159,7 +159,7 @@ const DashboardView: React.FC = () => {
             </div>
 
             <div className="text-right">
-              <p className="text-3xl font-black text-gray-900">
+              <p data-testid="balance" className="text-3xl font-black text-gray-900">
                 ${displayCapital.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </p>
               <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mt-0.5">

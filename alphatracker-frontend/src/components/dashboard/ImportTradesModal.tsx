@@ -108,8 +108,8 @@ export const ImportTradesModal: React.FC<ImportTradesModalProps> = ({
   const renderSelect = () => (
     <div className="mt-4 space-y-4">
       <div>
-        <label className="block text-xs font-mono text-neutral-400 mb-1">Source</label>
-        <select value={source} onChange={(e) => setSource(e.target.value as ImportSource)} className={fieldClass}>
+        <label htmlFor="import-source" className="block text-xs font-mono text-neutral-400 mb-1">Source</label>
+        <select id="import-source" value={source} onChange={(e) => setSource(e.target.value as ImportSource)} className={fieldClass}>
           {SOURCES.map((s) => (
             <option key={s.value} value={s.value}>
               {s.label}
@@ -153,8 +153,8 @@ export const ImportTradesModal: React.FC<ImportTradesModalProps> = ({
       </div>
 
       <div>
-        <label className="block text-xs font-mono text-neutral-400 mb-1">File</label>
-        <input
+        <label htmlFor="import-file" className="block text-xs font-mono text-neutral-400 mb-1">File</label>
+        <input id="import-file"
           ref={fileInput}
           type="file"
           accept=".csv,text/csv"
@@ -366,11 +366,11 @@ export const ImportTradesModal: React.FC<ImportTradesModalProps> = ({
       <div className="mt-4 space-y-4">
         <div className="grid grid-cols-3 gap-3 text-center">
           <div className="bg-neutral-950 border border-neutral-800 rounded-lg py-3">
-            <p className="text-2xl font-bold text-emerald-400 font-mono">{result.created}</p>
+            <p data-testid="import-created" className="text-2xl font-bold text-emerald-400 font-mono">{result.created}</p>
             <p className="text-[10px] uppercase tracking-wider text-neutral-500 font-mono">Created</p>
           </div>
           <div className="bg-neutral-950 border border-neutral-800 rounded-lg py-3">
-            <p className="text-2xl font-bold text-neutral-300 font-mono">{result.skipped}</p>
+            <p data-testid="import-skipped" className="text-2xl font-bold text-neutral-300 font-mono">{result.skipped}</p>
             <p className="text-[10px] uppercase tracking-wider text-neutral-500 font-mono">Skipped (already there)</p>
           </div>
           <div className="bg-neutral-950 border border-neutral-800 rounded-lg py-3">
@@ -438,13 +438,16 @@ export const ImportTradesModal: React.FC<ImportTradesModalProps> = ({
       onClick={() => !busy && onClose()}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="import-modal-title"
         className={`bg-neutral-900 border border-neutral-800 rounded-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl ${
           step === 'preview' ? 'max-w-5xl' : 'max-w-lg'
         }`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
-          <h2 className="text-base font-bold text-white font-mono">
+          <h2 id="import-modal-title" className="text-base font-bold text-white font-mono">
             Import Trades
             <span className="ml-2 text-xs font-normal text-neutral-500">
               {step === 'select' ? '1 of 3 · choose file' : step === 'preview' ? '2 of 3 · review' : '3 of 3 · done'}
@@ -453,6 +456,7 @@ export const ImportTradesModal: React.FC<ImportTradesModalProps> = ({
           <button
             onClick={onClose}
             disabled={busy}
+            aria-label="Close"
             className="text-neutral-400 hover:text-neutral-200 transition text-sm font-mono disabled:opacity-50"
           >
             ✕
@@ -460,7 +464,7 @@ export const ImportTradesModal: React.FC<ImportTradesModalProps> = ({
         </div>
 
         {error && (
-          <div className="mt-4 p-3 bg-rose-950/60 border border-rose-800 rounded-lg text-rose-300 text-xs font-mono">
+          <div role="alert" className="mt-4 p-3 bg-rose-950/60 border border-rose-800 rounded-lg text-rose-300 text-xs font-mono">
             {error}
           </div>
         )}
