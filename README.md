@@ -254,6 +254,66 @@ python -m evals.run --set blind    # 18 questions that were never tuned against
 python -m evals.rescore <results.json>   # re-grade a saved run, free
 ```
 
+## Testing (end-to-end and API: Playwright)
+
+A Playwright (TypeScript) suite lives in `alphatracker-frontend/tests/`. It drives the real app
+(React + Spring Boot + Postgres) in Chromium and Firefox, and also tests the REST API directly.
+
+```bash
+createdb alphatracker_e2e          # one-time: a throwaway database (never your real data)
+cd alphatracker-frontend
+npm install
+npx playwright install             # downloads the browsers
+
+npm run test:e2e                   # whole suite; starts Spring Boot + Vite for you
+npm run test:e2e:ui                # interactive UI mode (time-travel debugging)
+npm run test:e2e:headed            # watch the browsers
+npm run test:report                # open the last HTML report
+npx playwright test --project=api  # only the browserless API tests
+```
+
+Database settings default to `alphatracker_e2e` on localhost with your OS username and password
+`password`; override with `E2E_DB_USER`, `E2E_DB_PASSWORD`, `E2E_DB_NAME`, `E2E_DB_HOST`.
+Playwright reuses servers you already have running on `:8080` / `:5173` (it always starts fresh in CI).
+
+**What is covered**
+
+| Layer | Folder | Covers |
+|---|---|---|
+| API (no browser) | `tests/api/` | register/login/JWT, 403 on missing or bad tokens, trade P/L derived server-side, validation errors (400), ownership isolation (403), account rules and primary-account logic, CSV import preview/confirm and idempotent re-import |
+| UI journeys | `tests/e2e/` | register, sign in/out, protected-route redirect, empty state, create account, log/delete a trade, form validation, CSV import wizard, demo mode, AI assistant chat |
+
+**Design**
+
+- **Page Object Model** in `tests/pages/` (one class per page or dialog), so specs read like English.
+- **Locators**: `getByRole` / `getByLabel` / `getByText` first. `data-testid` only where there is no accessible
+  name (the headline balance, import result counts). Adding proper `<label for>` and `role="dialog"` to the app
+  was part of this work.
+- **Independence**: each test registers its own user through the API (`tests/fixtures`), so tests run in
+  parallel and never share data. Trades are deleted afterwards.
+- **Auth**: a `setup` project signs in once through the UI and saves `storageState`, reused by tests that
+  do not write data. Data-writing tests seed a fresh user's token instead of clicking through login.
+- **No sleeps**: only web-first assertions (`expect(...).toBeVisible()` etc.) that auto-retry.
+
+**What is mocked, and why** (`page.route`, in `tests/fixtures/mocks.ts`)
+
+- **`/chat` (AI assistant)**: the real service calls a paid LLM and takes 4-20 s, so tests are slow, costly and
+  non-deterministic. Mocked for success, 503 (with retry) and 429.
+- **Failure modes** that are hard to trigger on a real server: HTTP 500 on login and on loading trades, 400 on
+  saving a trade, 503 from the demo endpoint.
+- **Not mocked**: the Spring API and database. Those run for real, which is what makes the UI tests meaningful.
+- **WebSockets**: this app has no WebSockets, SSE or live price feed, so `page.routeWebSocket` is not used.
+
+**Reports and traces**
+
+```bash
+npm run test:report                                   # HTML report of the last run
+npx playwright show-trace test-results/<test>/trace.zip   # step-by-step replay (DOM, network, console)
+```
+
+Traces are recorded on the first retry (CI retries failures twice) and screenshots on failure. CI uploads
+the HTML report and `test-results/` (traces and screenshots) as workflow artifacts.
+
 ## Roadmap
 
 Full sprint-by-sprint history — including completed work, an in-flight backlog item,

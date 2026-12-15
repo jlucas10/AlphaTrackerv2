@@ -22,6 +22,7 @@ export const AccountSelector: React.FC<AccountSelectorProps> = ({
       <div className="flex items-center gap-2">
         <div className="relative">
           <select
+            aria-label="Account"
             value={selectedAccountId ?? ''}
             onChange={(e) => {
               const val = e.target.value;

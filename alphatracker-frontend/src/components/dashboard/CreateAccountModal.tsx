@@ -76,15 +76,19 @@ export const CreateAccountModal: React.FC<CreateAccountModalProps> = ({
       onClick={onClose}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="account-modal-title"
         className="bg-neutral-900 border border-neutral-800 rounded-xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
-          <h2 className="text-base font-bold text-white font-mono">
+          <h2 id="account-modal-title" className="text-base font-bold text-white font-mono">
             {promoting ? 'Set Up Funded Account' : 'Create Prop Account'}
           </h2>
           <button
             onClick={onClose}
+            aria-label="Close"
             className="text-neutral-400 hover:text-neutral-200 transition text-sm font-mono"
           >
             ✕
@@ -98,15 +102,15 @@ export const CreateAccountModal: React.FC<CreateAccountModalProps> = ({
         )}
 
         {error && (
-          <div className="mt-4 p-3 bg-rose-950/60 border border-rose-800 rounded-lg text-rose-300 text-xs font-mono">
+          <div role="alert" className="mt-4 p-3 bg-rose-950/60 border border-rose-800 rounded-lg text-rose-300 text-xs font-mono">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           <div>
-            <label className="block text-xs font-mono text-neutral-400 mb-1">Account Label</label>
-            <input
+            <label htmlFor="acct-name" className="block text-xs font-mono text-neutral-400 mb-1">Account Label</label>
+            <input id="acct-name"
               type="text"
               required
               placeholder="e.g. Apex 50k #1"
@@ -118,8 +122,8 @@ export const CreateAccountModal: React.FC<CreateAccountModalProps> = ({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-mono text-neutral-400 mb-1">Prop Firm</label>
-              <input
+              <label htmlFor="acct-firm" className="block text-xs font-mono text-neutral-400 mb-1">Prop Firm</label>
+              <input id="acct-firm"
                 type="text"
                 required
                 placeholder="e.g. Apex, Topstep"
@@ -130,8 +134,8 @@ export const CreateAccountModal: React.FC<CreateAccountModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-mono text-neutral-400 mb-1">Account Type</label>
-              <select
+              <label htmlFor="acct-type" className="block text-xs font-mono text-neutral-400 mb-1">Account Type</label>
+              <select id="acct-type"
                 value={accountType}
                 // Locked while promoting: the server only accepts a FUNDED account as the successor.
                 disabled={promoting}
@@ -146,8 +150,8 @@ export const CreateAccountModal: React.FC<CreateAccountModalProps> = ({
 
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-mono text-neutral-400 mb-1">Starting ($)</label>
-              <input
+              <label htmlFor="acct-starting" className="block text-xs font-mono text-neutral-400 mb-1">Starting ($)</label>
+              <input id="acct-starting"
                 type="number"
                 step="any"
                 required
@@ -158,8 +162,8 @@ export const CreateAccountModal: React.FC<CreateAccountModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-mono text-neutral-400 mb-1">Max DD ($)</label>
-              <input
+              <label htmlFor="acct-maxdd" className="block text-xs font-mono text-neutral-400 mb-1">Max DD ($)</label>
+              <input id="acct-maxdd"
                 type="number"
                 step="any"
                 required
@@ -170,8 +174,8 @@ export const CreateAccountModal: React.FC<CreateAccountModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-mono text-neutral-400 mb-1">Target ($)</label>
-              <input
+              <label htmlFor="acct-target" className="block text-xs font-mono text-neutral-400 mb-1">Target ($)</label>
+              <input id="acct-target"
                 type="number"
                 step="any"
                 placeholder="Optional"
@@ -184,8 +188,8 @@ export const CreateAccountModal: React.FC<CreateAccountModalProps> = ({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-mono text-neutral-400 mb-1">Drawdown Mode</label>
-              <select
+              <label htmlFor="acct-ddmode" className="block text-xs font-mono text-neutral-400 mb-1">Drawdown Mode</label>
+              <select id="acct-ddmode"
                 value={drawdownMode}
                 onChange={(e) => setDrawdownMode(e.target.value as DrawdownMode)}
                 className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-sm text-neutral-200 font-mono focus:outline-hidden focus:border-emerald-500"
@@ -196,8 +200,8 @@ export const CreateAccountModal: React.FC<CreateAccountModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-mono text-neutral-400 mb-1">Floor Stops Rising At ($)</label>
-              <input
+              <label htmlFor="acct-trailing" className="block text-xs font-mono text-neutral-400 mb-1">Floor Stops Rising At ($)</label>
+              <input id="acct-trailing"
                 type="number"
                 step="any"
                 placeholder="Optional, e.g. 50000"

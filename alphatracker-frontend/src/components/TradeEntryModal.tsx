@@ -175,14 +175,18 @@ export const TradeEntryModal: React.FC<TradeEntryModalProps> = ({
             onClick={handleClose}
         >
             <div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="trade-modal-title"
                 className="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-neutral-900 border border-neutral-800 rounded-xl p-6 shadow-2xl"
                 onClick={(e) => e.stopPropagation()}
             >
                 <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
-                    <h2 className="text-base font-bold text-white font-mono">Log Execution</h2>
+                    <h2 id="trade-modal-title" className="text-base font-bold text-white font-mono">Log Execution</h2>
                     <button
                         onClick={handleClose}
                         type="button"
+                        aria-label="Close"
                         className="text-neutral-400 hover:text-neutral-200 transition text-xl font-mono"
                     >
                         ✕
@@ -190,7 +194,7 @@ export const TradeEntryModal: React.FC<TradeEntryModalProps> = ({
                 </div>
 
                 {error && (
-                    <div className="mt-4 p-3 bg-rose-950/60 border border-rose-800 rounded-lg text-rose-300 text-xs font-mono">
+                    <div role="alert" className="mt-4 p-3 bg-rose-950/60 border border-rose-800 rounded-lg text-rose-300 text-xs font-mono">
                         {error}
                     </div>
                 )}
@@ -199,10 +203,10 @@ export const TradeEntryModal: React.FC<TradeEntryModalProps> = ({
                     {/* Prop Account Selector (shown when accounts exist) */}
                     {accounts.length > 0 && (
                         <div>
-                            <label className="block text-xs font-mono text-neutral-400 mb-1">
+                            <label htmlFor="trade-account" className="block text-xs font-mono text-neutral-400 mb-1">
                                 Trading Account
                             </label>
-                            <select
+                            <select id="trade-account"
                                 value={accountId ?? ''}
                                 onChange={(e) => setAccountId(e.target.value ? Number(e.target.value) : undefined)}
                                 className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-sm text-neutral-200 font-mono focus:outline-hidden focus:border-emerald-500"
@@ -227,10 +231,10 @@ export const TradeEntryModal: React.FC<TradeEntryModalProps> = ({
                     {/* Ticker & Direction */}
                     <div className="grid grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-xs font-mono text-neutral-400 mb-1">
+                            <label htmlFor="trade-instrument" className="block text-xs font-mono text-neutral-400 mb-1">
                                 Instrument
                             </label>
-                            <select
+                            <select id="trade-instrument"
                                 value={ticker}
                                 onChange={(e) => setTicker(e.target.value)}
                                 className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-sm text-neutral-200 font-mono focus:outline-hidden focus:border-emerald-500"
@@ -244,10 +248,10 @@ export const TradeEntryModal: React.FC<TradeEntryModalProps> = ({
                         </div>
 
                         <div>
-                            <label className="block text-xs font-mono text-neutral-400 mb-1">
+                            <label htmlFor="trade-direction" className="block text-xs font-mono text-neutral-400 mb-1">
                                 Direction
                             </label>
-                            <select
+                            <select id="trade-direction"
                                 value={direction}
                                 onChange={(e) => setDirection(e.target.value as 'LONG' | 'SHORT')}
                                 className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-sm text-neutral-200 font-mono focus:outline-hidden focus:border-emerald-500"
@@ -261,10 +265,10 @@ export const TradeEntryModal: React.FC<TradeEntryModalProps> = ({
                     {/* Entry & Exit Prices */}
                     <div className="grid grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-xs font-mono text-neutral-400 mb-1">
+                            <label htmlFor="trade-entry-price" className="block text-xs font-mono text-neutral-400 mb-1">
                                 Entry Price
                             </label>
-                            <input
+                            <input id="trade-entry-price"
                                 type="number"
                                 step="any"
                                 required
@@ -276,10 +280,10 @@ export const TradeEntryModal: React.FC<TradeEntryModalProps> = ({
                         </div>
 
                         <div>
-                            <label className="block text-xs font-mono text-neutral-400 mb-1">
+                            <label htmlFor="trade-exit-price" className="block text-xs font-mono text-neutral-400 mb-1">
                                 Exit Price
                             </label>
-                            <input
+                            <input id="trade-exit-price"
                                 type="number"
                                 step="any"
                                 required
@@ -294,10 +298,10 @@ export const TradeEntryModal: React.FC<TradeEntryModalProps> = ({
                     {/* Contracts & Timestamp */}
                     <div className="grid grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-xs font-mono text-neutral-400 mb-1">
+                            <label htmlFor="trade-contracts" className="block text-xs font-mono text-neutral-400 mb-1">
                                 Contract Size
                             </label>
-                            <input
+                            <input id="trade-contracts"
                                 type="number"
                                 min="1"
                                 required
@@ -308,10 +312,10 @@ export const TradeEntryModal: React.FC<TradeEntryModalProps> = ({
                         </div>
 
                         <div>
-                            <label className="block text-xs font-mono text-neutral-400 mb-1">
+                            <label htmlFor="trade-date" className="block text-xs font-mono text-neutral-400 mb-1">
                                 Date & Time
                             </label>
-                            <input
+                            <input id="trade-date"
                                 type="datetime-local"
                                 required
                                 value={tradeDate}
@@ -337,10 +341,10 @@ export const TradeEntryModal: React.FC<TradeEntryModalProps> = ({
 
                     {/* Trade Notes */}
                     <div>
-                        <label className="block text-xs font-mono text-neutral-400 mb-1">
+                        <label htmlFor="trade-notes" className="block text-xs font-mono text-neutral-400 mb-1">
                             Execution Notes / Setup Details
                         </label>
-                        <textarea
+                        <textarea id="trade-notes"
                             rows={3}
                             value={notes}
                             onChange={(e) => setNotes(e.target.value)}

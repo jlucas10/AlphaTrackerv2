@@ -61,7 +61,7 @@ const AuthView: React.FC = () => {
         </div>
 
         {error && (
-          <div className="mb-4 p-3 bg-red-50 text-red-600 text-sm font-semibold rounded-lg border border-red-100">
+          <div role="alert" className="mb-4 p-3 bg-red-50 text-red-600 text-sm font-semibold rounded-lg border border-red-100">
             {error}
           </div>
         )}
@@ -70,16 +70,16 @@ const AuthView: React.FC = () => {
           {isRegistering && (
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-gray-600 uppercase mb-1">First Name</label>
+                <label htmlFor="first-name" className="block text-xs font-bold text-gray-600 uppercase mb-1">First Name</label>
                 <input 
-                  type="text" required value={firstName} onChange={(e) => setFirstName(e.target.value)}
+                  id="first-name" type="text" required value={firstName} onChange={(e) => setFirstName(e.target.value)}
                   className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-black"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-gray-600 uppercase mb-1">Last Name</label>
+                <label htmlFor="last-name" className="block text-xs font-bold text-gray-600 uppercase mb-1">Last Name</label>
                 <input 
-                  type="text" required value={lastName} onChange={(e) => setLastName(e.target.value)}
+                  id="last-name" type="text" required value={lastName} onChange={(e) => setLastName(e.target.value)}
                   className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-black"
                 />
               </div>
@@ -87,18 +87,18 @@ const AuthView: React.FC = () => {
           )}
 
           <div>
-            <label className="block text-xs font-bold text-gray-600 uppercase mb-1">Email Address</label>
+            <label htmlFor="email" className="block text-xs font-bold text-gray-600 uppercase mb-1">Email Address</label>
             <input 
-              type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
+              id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
               className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-black"
               placeholder="developer@alphatracker.com"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-gray-600 uppercase mb-1">Password</label>
+            <label htmlFor="password" className="block text-xs font-bold text-gray-600 uppercase mb-1">Password</label>
             <input 
-              type="password" required value={password} onChange={(e) => setPassword(e.target.value)}
+              id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)}
               className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-black"
             />
           </div>
